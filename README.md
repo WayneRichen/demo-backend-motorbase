@@ -45,14 +45,12 @@ npm run dev
 
 ## 部署到 GitHub Pages
 
-```bash
-git init && git add . && git commit -m "init"
-git remote add origin https://github.com/<帳號>/motorbase.git
-git push -u origin main
-npm run deploy   # 建置並推送 dist 到 gh-pages 分支
-```
+使用 GitHub Actions 自動部署（[.github/workflows/deploy.yml](.github/workflows/deploy.yml)）：
 
-接著到 GitHub repo → Settings → Pages，Source 選 `gh-pages` 分支。
+1. 到 GitHub repo → **Settings → Pages**，Source 選 **GitHub Actions**（只需設定一次）
+2. push 到 `main` 分支，Actions 會自動 `npm ci` → `npm run build` → 部署 `dist`
+3. 也可以到 **Actions** 頁面手動執行（workflow_dispatch）
+
 `vite.config.js` 使用 `base: './'`，搭配 HashRouter，部署在任何子路徑都能正常運作。
 
 ## 資料說明
